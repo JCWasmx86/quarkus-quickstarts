@@ -1,6 +1,7 @@
 package org.acme.mongodb;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -37,10 +38,13 @@ public class FruitService {
     }
 
     public void add(Fruit fruit) {
-        Document document = new Document()
+        var docs = new ArrayList<Document>();
+        for(var i = 0; i < 10; i++) {
+                docs.add(new Document()
                 .append("name", fruit.getName())
-                .append("description", fruit.getDescription());
-        getCollection().insertOne(document);
+                .append("description", fruit.getDescription()));
+        }
+        getCollection().insertMany(docs);
     }
 
     private MongoCollection getCollection() {
